@@ -1,16 +1,29 @@
-# React + Vite
+# Clon de Chat
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Aplicación de chat desarrollada con React JS y CSS nativo.
 
-Currently, two official plugins are available:
+## Funcionalidades
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Creación de nuevos chats.
+- Lista de contactos con avatar y estado.
+- Conversaciones independientes.
+- Envío de mensajes.
+- Respuestas automáticas con retardo.
+- Diseño responsive.
 
-## React Compiler
+## Tecnologías
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React JS
+- JavaScript
+- CSS nativo
+- Vite
 
-## Expanding the Oxlint configuration
+## Instalación
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+1. Clonar el repositorio.
+2. Ejecutar npm install.
+3. Ejecutar npm run dev.
+
+## Autor
+
+Ignacio

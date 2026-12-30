@@ -28,7 +28,7 @@ function App() {
   const [chats, setChats] = useState(chatsIniciales);
   const [chatActivo, setChatActivo] = useState(1);
   const [mensaje, setMensaje] = useState('');
-  const [respuestaPendiente, setRespuestaPendiente] = useState(null);
+  const [colaRespuestas, setColaRespuestas] = useState([]);
 
   const chatSeleccionado = chats.find(
     (chat) => chat.id === chatActivo
@@ -53,17 +53,19 @@ function App() {
       )
     );
 
-    setRespuestaPendiente(chatActivo);
+    setColaRespuestas((prev) => [...prev, chatActivo]);
     setMensaje('');
   }
 
   useEffect(() => {
-    if (!respuestaPendiente) return;
+    if (colaRespuestas.length === 0) return;
+
+    const chatId = colaRespuestas[0];
 
     const temporizador = setTimeout(() => {
       setChats((prevChats) =>
         prevChats.map((chat) =>
-          chat.id === respuestaPendiente
+          chat.id === chatId
             ? {
                 ...chat,
                 mensajes: [
@@ -79,11 +81,11 @@ function App() {
         )
       );
 
-      setRespuestaPendiente(null);
+      setColaRespuestas((prev) => prev.slice(1));
     }, 1000);
 
     return () => clearTimeout(temporizador);
-  }, [respuestaPendiente]);
+  }, [colaRespuestas]);
 
   function crearChat() {
     const nombre = prompt('Ingresá el nombre del nuevo contacto:');
@@ -113,15 +115,14 @@ function App() {
 
         <div className="lista-chats">
           {chats.map((chat) => (
-  <ChatItem
-    key={chat.id}
-    chat={chat}
-    activo={chatActivo === chat.id}
-    onSeleccionar={setChatActivo}
-  />
-))}
-              </div>
-
+            <ChatItem
+              key={chat.id}
+              chat={chat}
+              activo={chatActivo === chat.id}
+              onSeleccionar={setChatActivo}
+            />
+          ))}
+        </div>
       </aside>
 
       <main className="conversacion">
@@ -136,13 +137,13 @@ function App() {
             </header>
 
             <section className="mensajes">
-  {chatSeleccionado.mensajes.map((msg) => (
-    <MessageBubble
-      key={msg.id}
-      mensaje={msg}
-    />
-  ))}
-</section>
+              {chatSeleccionado.mensajes.map((msg) => (
+                <MessageBubble
+                  key={msg.id}
+                  mensaje={msg}
+                />
+              ))}
+            </section>
 
             <form className="formulario" onSubmit={enviarMensaje}>
               <input

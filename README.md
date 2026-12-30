@@ -11,6 +11,21 @@ Aplicación de chat desarrollada con React JS y CSS nativo.
 - Respuestas automáticas con retardo.
 - Diseño responsive.
 
+## Cómo utilizar la aplicación
+
+1. Abrir la aplicación.
+2. Seleccionar un contacto.
+3. Escribir un mensaje y presionar Enviar.
+4. Recibir la respuesta automática.
+5. Crear nuevos chats desde el botón correspondiente.
+6. Cambiar entre conversaciones.
+
+## Instalación
+
+1. Clonar el repositorio.
+2. Ejecutar `npm install`.
+3. Ejecutar `npm run dev`.
+
 ## Tecnologías
 
 - React JS
@@ -18,11 +33,9 @@ Aplicación de chat desarrollada con React JS y CSS nativo.
 - CSS nativo
 - Vite
 
-## Instalación
+## Aplicación publicada
 
-1. Clonar el repositorio.
-2. Ejecutar npm install.
-3. Ejecutar npm run dev.
+https://clon-chat-ignacio.netlify.app/
 
 ## Autor
 

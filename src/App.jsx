@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
-import './App.css';
-import ChatItem from './ChatItem';
-import MessageBubble from './MessageBubble';
+import './styles/App.css';
+import ChatItem from './components/ChatItem';
+import MessageBubble from './components/MessageBubble';
 
 const chatsIniciales = [
   {
